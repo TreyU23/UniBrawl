@@ -1,0 +1,5 @@
+--!strict
+-- Intentionally empty.
+-- Roblox gives every character a default "Health" script that regenerates about 1% max health
+-- per second. A script with this exact name in StarterCharacterScripts replaces it, so health
+-- only regenerates through UniBrawl's own rules (the Regeneration passive).
