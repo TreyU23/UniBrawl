@@ -4,7 +4,18 @@ A complete Roblox game built from your outline: pull characters from card packs,
 with them in rank-gated battleground worlds. Everything is code - there are no assets to
 import. The map, UI, characters and effects are generated at runtime.
 
-**Open `UniBrawl.rbxlx` in Roblox Studio and press Play.** That's the quick start.
+**Open `UniBrawl.rbxlx` in Roblox Studio and press Play.** That's the quick start. The place file
+is currently behind `src/` (it has the first Metropolis map but not the newer lighting or texture
+table), so sync it first. See "Status" below and section 3.
+
+## Status (as of 17 Dec 2026)
+
+- The game is built from code and tested offline (section 5). **It has not been playtested in Roblox Studio.**
+- **Metropolis (World 1)** is the work in progress. The map is a first version built from Parts, the
+  lighting and texture table are not yet in the place file, and no textures are uploaded. The Luau for
+  Metropolis has never been run. Known bugs and next steps are in `handoff.md`.
+- `UniBrawl.rbxlx` must be synced from `src/` with `tools/patch_place.ps1` before testing Metropolis.
+- Git: one commit on `main`. The Metropolis files, `art/`, `tools/` and `handoff.md` are not committed yet.
 
 ## 1. Quick start
 
@@ -61,7 +72,7 @@ saved). In a live game a failed load kicks the player instead of risking their d
 
 ```
 default.project.json          Rojo project (optional - the .rbxlx is already built)
-UniBrawl.rbxlx                the place file, built from src/ with Rojo
+UniBrawl.rbxlx                the place file (behind src/ now; sync with tools/patch_place.ps1)
 src/shared   (ReplicatedStorage.Shared)   pure game rules + data, used by client and server
     Config, Roster (120 characters), Packs/PackLogic (odds, pick-1-of-5, pity), Economy,
     Quests, Events, Worlds, Luck, Stats, Abilities, InventoryLogic, TradeLogic, Profile,
@@ -76,7 +87,16 @@ src/client   (StarterPlayerScripts.Client) UI built from code
 src/character (StarterCharacterScripts) an intentionally empty "Health" script, which switches
     off Roblox's default health regeneration so only the Regeneration passive heals
 tests/       offline tests (see below)
+art/metropolis/   Blender concept for World 1 (scripts, textures, .blend, renders) - see NOTES.md there
+tools/patch_place.ps1   syncs every script in src/ into UniBrawl.rbxlx when Rojo is not installed
 ```
+
+World 1 (Metropolis) is built by `src/server/MetropolisBuilder.luau` using the layout data in
+`src/shared/MetropolisLayout.luau`; its lighting is `src/client/MetropolisMood.luau` and its texture ids go in
+`src/shared/MetropolisAssets.luau` (see `art/metropolis/UPLOAD_TEXTURES.md`).
+
+After changing anything in `src/`, rebuild the place with Rojo, or close it in Studio and run
+`powershell -ExecutionPolicy Bypass -File tools/patch_place.ps1` (add `-Check` to only list differences).
 
 Rules live in the pure `shared` modules so they can be unit tested without Roblox. The server
 is authoritative for everything that matters: rolls, prices, cooldowns, hit detection, damage,
@@ -106,23 +126,27 @@ pack odds/economy cannot be farmed.
 I could not run Roblox Studio in the environment this was built in, so the project was checked
 like this:
 
-* **Type check** - every file is `--!strict` and passes `luau-lsp analyze` against Roblox's
-  current API definitions (catches wrong API names/signatures).
-* **Unit tests (79)** - odds, luck, pick-1-of-5, pity guarantees (20,000-pack simulation),
+* **Type check** - every file is `--!strict`. `luau-lsp analyze` against Roblox's API definitions
+  (catches wrong API names/signatures) was run on the non-Metropolis code. The Metropolis files have
+  not been analysed yet.
+* **Unit tests (93)** - odds, luck, pick-1-of-5, pity guarantees (20,000-pack simulation),
   economy anti-arbitrage, weekday/weekend maths, quests, awakening, inventory, trading, profile
-  repair. `lune run tests/run`
+  repair, Metropolis layout. 14 of these (`tests/specs/metropolis.luau`) have not been run yet.
+  `lune run tests/run`
 * **Integration tests (51)** - the real `Main.server.luau` and all services run against a fake
   Roblox engine (`tests/mock/roblox.luau`): joining, saving/locking, starter, packs and pity,
   Robux receipts (idempotency, failed saves), auto-rip, trading with countdown, bounties,
   kills/assists/anti-farm, abilities for all 7 kits, awakening, events, rate limiting, autosave,
   shutdown saves. `lune run tests/integration`
-* **Client smoke test (24)** - the real `Main.client.luau` and every UI module boot against the
+* **Client smoke test (20 cases)** - the real `Main.client.luau` and every UI module boot against the
   same fake engine, wired to the real server: starter picker, every window with a rich profile,
   clicking through inventory/shop/quests/upgrades, the pick-1-of-5 reveal, pack recovery,
   trade payloads, ability keys, HUD ticks. Fails on any Lua error or UI warning.
-  `lune run tests/client_smoke`
+  `lune run tests/client_smoke`. Two of the 20 cases (Metropolis lighting) have not been run yet.
 * **Mutation check** - `python tests/mutation_check.py <path-to-lune>` deliberately breaks 21
-  rules (server and client) in a temp copy and confirms the tests fail. All 21 are caught.
+  rules (server and client) in a temp copy and confirms the tests fail. All 21 were caught in the
+  last run. Lune was not available for the Metropolis work, so this has not been re-run, and none
+  of the 21 mutations cover Metropolis code.
 * **Place file check** - `lune run tests/inspect_place` loads `UniBrawl.rbxlx` and lists its
   scripts.
 
@@ -142,4 +166,8 @@ lune run tests/integration
 lune run tests/client_smoke
 ```
 
-(`globalTypes.d.luau` is luau-lsp's Roblox API definition file.)
+(`globalTypes.d.luau` is luau-lsp's Roblox API definition file. It is not in this repo, so get it
+from the luau-lsp project. `sourcemap.json` is generated by the Rojo command and is not committed.)
+
+Metropolis has never been run in Studio or under Lune. Its known issues and next steps are in
+`handoff.md`.
