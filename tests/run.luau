@@ -64,6 +64,7 @@ local specs = {
 	"specs/inventory",
 	"specs/trade",
 	"specs/misc",
+	"specs/metropolis",
 }
 
 for _, spec in ipairs(specs) do

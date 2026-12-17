@@ -603,6 +603,95 @@ test("auto-rip results are shown as toasts", function()
 	truthy(labelWith(gui, "Auto-rip:"), "toast")
 end)
 
+print("\n== Metropolis mood (local lighting)")
+
+-- These run last: they move the player around and replace the character.
+local Lighting = Mock.game:GetService("Lighting")
+local Mood = C("MetropolisMood")
+local moodPreset = Mood.Presets[Mood.ActivePreset]
+
+-- 0.5 s is one position poll; the extra time lets the fade finish
+local function poll()
+	Mock.Run.Heartbeat:Fire(0.5)
+end
+local function settle()
+	poll()
+	Mock.Run.Heartbeat:Fire(2)
+end
+-- gives Lighting recognisable values and returns a check that they are all back
+local function lightingBaseline()
+	local base = {}
+	local n = 0
+	for prop in pairs(moodPreset.lighting) do
+		n += 1
+		base[prop] = if type(moodPreset.lighting[prop]) == "number" then 0.137 + n else Mock.env.Color3.new(n / 100, 0, 0)
+		Lighting[prop] = base[prop]
+	end
+	local children = #Lighting:GetChildren()
+	return base, function()
+		for prop, value in pairs(base) do
+			eq(Lighting[prop], value, "Lighting." .. prop .. " restored")
+		end
+		eq(#Lighting:GetChildren(), children, "only the original effects are left")
+	end
+end
+
+test("Metropolis lighting applies on entry and is exactly undone for the lobby and other worlds", function()
+	Mock.teleport(me, 0, 3, 0)
+	settle()
+	eq(#Lighting:GetChildren(), 0, "nothing left over in the lobby")
+	local _, checkRestored = lightingBaseline()
+	for _, outsideX in ipairs({ 0, 2000 }) do -- the lobby, then world 2
+		Mock.teleport(me, 1000, 3, 0)
+		settle()
+		for prop, value in pairs(moodPreset.lighting) do
+			eq(Lighting[prop], value, "Lighting." .. prop .. " applied")
+		end
+		truthy(Lighting:FindFirstChildOfClass("Atmosphere"), "atmosphere")
+		for className in pairs(moodPreset.effects) do
+			truthy(Lighting:FindFirstChildOfClass(className), className)
+		end
+		Mock.teleport(me, outsideX, 3, 0)
+		settle()
+		checkRestored()
+	end
+end)
+
+test("Metropolis lighting survives mid-fade re-entry, an existing Atmosphere and a respawn", function()
+	local atmosphere = Mock.env.Instance.new("Atmosphere")
+	atmosphere.Density = 0.777
+	atmosphere.Parent = Lighting
+	local base, checkRestored = lightingBaseline()
+
+	-- in, out and in again without ever letting a fade finish
+	for _, x in ipairs({ 1000, 0, 1000 }) do
+		Mock.teleport(me, x, 3, 0)
+		poll()
+		truthy(Lighting.ClockTime ~= base.ClockTime and Lighting.ClockTime ~= moodPreset.lighting.ClockTime, "still mid-fade")
+	end
+	settle()
+	eq(atmosphere.Density, moodPreset.atmosphere.Density, "the existing atmosphere is retuned")
+	local atmospheres = 0
+	for _, child in ipairs(Lighting:GetChildren()) do
+		if child.ClassName == "Atmosphere" then
+			atmospheres += 1
+		end
+	end
+	eq(atmospheres, 1, "no second atmosphere")
+
+	-- no character: keep the look; respawned in the lobby: restore it
+	local character = me.Character
+	me.Character = nil
+	settle()
+	eq(Lighting.ClockTime, moodPreset.lighting.ClockTime, "kept while respawning")
+	me.Character = character
+	Mock.spawnCharacter(me)
+	settle()
+	checkRestored()
+	eq(atmosphere.Density, 0.777, "the existing atmosphere is restored")
+	atmosphere:Destroy()
+end)
+
 print(string.format("\n%d passed, %d failed", passed, failed))
 if failed > 0 then
 	print("\nFailures:")

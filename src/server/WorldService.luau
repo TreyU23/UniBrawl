@@ -14,6 +14,7 @@ local Util = require(Shared:WaitForChild("Util"))
 local Worlds = require(Shared:WaitForChild("Worlds"))
 
 local PlayerState = require(script.Parent:WaitForChild("PlayerState"))
+local Metropolis = require(script.Parent:WaitForChild("MetropolisBuilder"))
 
 local WorldService = {}
 
@@ -231,19 +232,25 @@ local function buildWorld(parent: Instance, world: Worlds.WorldDef)
 	local darker = base:Lerp(Color3.new(0, 0, 0), 0.35)
 	local lighter = base:Lerp(Color3.new(1, 1, 1), 0.3)
 
-	-- central raised platform
-	newPart(folder, "CenterPlatform", Vector3.new(40, 3, 40), Vector3.new(cx, 1.5, cz), lighter)
+	if world.id == "metropolis" then
+		-- designed map (art/metropolis concept): plaza deck + spire, avenues, cover pieces, perimeter
+		-- towers, gateways, skyline. Same footprint rules as the generic arena below.
+		Metropolis.build(folder, cx, cz)
+	else
+		-- central raised platform
+		newPart(folder, "CenterPlatform", Vector3.new(40, 3, 40), Vector3.new(cx, 1.5, cz), lighter)
 
-	-- obstacles, kept between radius 25 and 80 so the spawn ring (radius 120) stays clear
-	for i = 1, 22 do
-		local angle = rng:NextNumber() * math.pi * 2
-		local radius = 28 + rng:NextNumber() * 52
-		local w = 4 + rng:NextNumber() * 10
-		local h = 4 + rng:NextNumber() * 14
-		local d = 4 + rng:NextNumber() * 10
-		local pos = Vector3.new(cx + math.cos(angle) * radius, h / 2, cz + math.sin(angle) * radius)
-		local block = newPart(folder, "Obstacle" .. i, Vector3.new(w, h, d), pos, if i % 2 == 0 then darker else lighter)
-		block.CFrame = CFrame.new(pos) * CFrame.Angles(0, rng:NextNumber() * math.pi, 0)
+		-- obstacles, kept between radius 25 and 80 so the spawn ring (radius 120) stays clear
+		for i = 1, 22 do
+			local angle = rng:NextNumber() * math.pi * 2
+			local radius = 28 + rng:NextNumber() * 52
+			local w = 4 + rng:NextNumber() * 10
+			local h = 4 + rng:NextNumber() * 14
+			local d = 4 + rng:NextNumber() * 10
+			local pos = Vector3.new(cx + math.cos(angle) * radius, h / 2, cz + math.sin(angle) * radius)
+			local block = newPart(folder, "Obstacle" .. i, Vector3.new(w, h, d), pos, if i % 2 == 0 then darker else lighter)
+			block.CFrame = CFrame.new(pos) * CFrame.Angles(0, rng:NextNumber() * math.pi, 0)
+		end
 	end
 
 	-- spawn points on a ring

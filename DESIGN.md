@@ -65,7 +65,12 @@ Change these in the file named in brackets.
   beam, buff) and is flavoured by element, rarity and level. `Abilities.Overrides` lets you give a
   character its own five attacks without touching engine code.
 * Avatars are the player's own Roblox avatar plus a nameplate and aura (rarity/element/skin tint).
-* The 7 worlds are plain generated arenas (distinct colours, obstacles, spawn ring, exit portal).
+* World 1 (Metropolis) is a designed map built by `MetropolisBuilder` from the concept in
+  `art/metropolis/` (art-deco city: plaza + spire, avenues, four themed quarters with 38 cover pieces,
+  four gateways, skyline). It keeps every number the game depends on (320x320 arena, 40x40x3 centre
+  platform, spawn ring r=115, cover in r=28..80, exit portal at z=+154, dummies at z=+40); see
+  `tests/specs/metropolis.luau`. Worlds 2-7 are still plain generated arenas (distinct colours,
+  obstacles, spawn ring, exit portal).
 * Training dummies exist only in Metropolis for testing; they give no coins, ult or quest
   progress (in Studio they do charge the ult so a solo developer can test G).
 * Bounties are per server and unsaved.
