@@ -1,0 +1,49 @@
+﻿00:04.672  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+00:47.047  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\hero.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 42.1 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\hero.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:04.969  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+00:43.109  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\street.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 37.8 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\street.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:07.797  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+00:50.485  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\training.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 42.2 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\training.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:05.016  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+00:39.688  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\park.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 34.4 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\park.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:03.016  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+00:43.047  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\hero_blue.png'
+MOOD blue glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 39.8 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\hero_blue.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:03.281  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+00:39.313  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\street_blue.png'
+MOOD blue glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 35.8 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\previews\street_blue.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+PREVIEWS DONE

@@ -1,0 +1,10 @@
+﻿00:02.797  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+IMAGES 32
+TRIS_BY_COLLECTION {'Skyline': 63772, 'Decor': 49332, 'Cover': 13102, 'Gates': 12892, 'Perimeter': 10468, 'Gameplay_Markers': 7956, 'Plaza': 7738, 'Sky': 5776, 'Roads': 3114, 'Characters': 2568, 'Ground': 416}
+TRIS_TOTAL 177134
+UNIQUE_MESHES 427 OBJECTS 601
+PROBLEMS 0
+VERIFY OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

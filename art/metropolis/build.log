@@ -1,0 +1,22 @@
+﻿00:05.671  cycles           | WARNING CUEW initialization failed: Error opening the library
+PERIMETER_BUILDINGS 35 SKYLINE_BUILDINGS 307
+COVER_PIECES 38 DECOR_PLACED 118 DECOR_SKIPPED 10
+  skipped ('lamp@-19,36', 'reserved training')
+  skipped ('lamp@19,36', 'reserved training')
+  skipped ('tree@-22,48', 'reserved training')
+  skipped ('tree@22,48', 'reserved training')
+  skipped ('tree@22,72', 'overlaps M6')
+  skipped ('cone@-24,96', 'overlaps tree@-22,96')
+  skipped ('cone@-24,120', 'overlaps tree@-22,120')
+  skipped ('hydrant@-18,26', 'reserved training')
+  skipped ('bin@-20,34', 'reserved training')
+  skipped ('cone@51,58', 'overlaps M4')
+OBJECTS 601 MESHES 427 MATERIALS 78
+TRIS_TOTAL 177134
+Info: Saved as "metropolis.blend"
+Info: Total files 32 | Changed 0 | Failed 0
+Info: Saved as "metropolis.blend"
+SAVED C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

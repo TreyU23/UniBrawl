@@ -1,0 +1,47 @@
+﻿== layout_markers
+00:03.078  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+06:31.265  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\layout_markers.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 387.9 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\layout_markers.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+== layout
+00:05.969  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+06:13.360  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\layout.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 367.1 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\layout.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+== hero
+08:43.578  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+12:57.031  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\hero.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 253.2 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\hero.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+== hero_blue
+00:02.281  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+07:09.375  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\hero_blue.png'
+MOOD blue glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 426.9 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\hero_blue.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+== street
+00:03.203  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
+04:34.719  render           | Saved: 'C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\street.png'
+MOOD golden glow nodes 22 lights 43
+SUN_DIRECTION (0.0, 0.0, 1.0)
+RENDER_SECONDS 271.3 -> C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\renders\street.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+== training
+00:03.343  blend            | Read blend: "C:\Users\treyu\Personal Code\UniBraw\UniBrawl\art\metropolis\metropolis.blend"
